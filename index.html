@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notrose</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #080a0f;
+      --bg2:       #0d1018;
+      --bg3:       #12151e;
+      --white:     #ffffff;
+      --white2:    #dddddd;
+      --white-dim: #aaaaaa;
+      --ink:       #e8e0d0;
+      --ink-dim:   #8a8070;
+      --accent:    #4a6fa5;
+      --accent2:   #6b9fd4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 17px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.35;
+    }
+
+    .stars {
+      position: fixed; inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      animation: twinkle var(--d, 4s) ease-in-out infinite var(--delay, 0s);
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: var(--min-op, 0.1); }
+      50%       { opacity: var(--max-op, 0.7); }
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: linear-gradient(to bottom, rgba(8,10,15,0.98), transparent);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-logo {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.25rem;
+      color: var(--white);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--white2); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .hero-glow2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(74,111,165,0.07) 0%, transparent 70%);
+      top: 30%; left: 30%;
+      pointer-events: none;
+    }
+    .divider-top {
+      width: 1px; height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--white-dim));
+      margin-bottom: 2rem;
+      animation: fadeIn 2s ease forwards;
+    }
+    .hero-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 1s ease 0.3s both;
+    }
+    .hero-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.8rem, 10vw, 6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, #ffffff 0%, #dddddd 60%, #aaaaaa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeInUp 1s ease 0.5s both;
+      margin-bottom: 2.5rem;
+    }
+    .hero-cta {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      border: 1px solid var(--white-dim);
+      padding: 0.85rem 2.2rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      animation: fadeInUp 1s ease 0.7s both;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--white);
+      transform: translateX(-101%);
+      transition: transform 0.3s;
+      z-index: -1;
+    }
+    .hero-cta:hover { color: var(--bg); border-color: var(--white); }
+    .hero-cta:hover::before { transform: translateX(0); }
+    .divider-bottom {
+      width: 1px; height: 80px;
+      background: linear-gradient(to bottom, var(--white-dim), transparent);
+      margin-top: 3rem;
+      animation: fadeIn 2s ease 1s both;
+    }
+
+    section {
+      position: relative; z-index: 1;
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-header {
+      display: flex; align-items: center; gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .section-line {
+      flex: 1; height: 1px;
+      background: linear-gradient(to right, var(--white-dim), transparent);
+    }
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--white);
+      white-space: nowrap;
+    }
+    .section-line-right {
+      flex: 1; height: 1px;
+      background: linear-gradient(to left, var(--white-dim), transparent);
+    }
+
+    .novels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.8rem;
+    }
+    .novel-card {
+      position: relative;
+      background: var(--bg3);
+      border: 1px solid rgba(255,255,255,0.06);
+      text-decoration: none;
+      color: var(--ink);
+      display: block;
+      transition: all 0.4s;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .novel-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.03), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .novel-card:hover {
+      border-color: rgba(255,255,255,0.25);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6), 0 0 20px rgba(255,255,255,0.03);
+    }
+    .novel-card:hover::before { opacity: 1; }
+
+    .novel-cover {
+      width: 100%; aspect-ratio: 2/3;
+      background: var(--bg2);
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .novel-cover-placeholder {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 3rem;
+      color: var(--white-dim);
+      opacity: 0.3;
+    }
+    .novel-cover img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .novel-cover-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,10,15,0.9) 0%, transparent 50%);
+    }
+    .novel-status {
+      position: absolute; top: 0.75rem; right: 0.75rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border: 1px solid;
+    }
+    .status-ongoing  { color: var(--accent2); border-color: var(--accent); background: rgba(74,111,165,0.1); }
+    .status-complete { color: #6dbf7a; border-color: #3a7a45; background: rgba(58,122,69,0.1); }
+    .status-hiatus   { color: var(--white); border-color: var(--white-dim); background: rgba(180,180,180,0.08); }
+
+    .novel-info { padding: 1rem 1.1rem 1.2rem; }
+    .novel-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 0.4rem;
+      color: var(--white2);
+    }
+    .novel-meta {
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+      font-style: italic;
+      margin-bottom: 0.6rem;
+    }
+    .novel-desc {
+      font-size: 0.82rem;
+      color: var(--ink-dim);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .novel-chapters {
+      margin-top: 0.8rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--white-dim);
+      text-transform: uppercase;
+    }
+
+    .novel-card-empty {
+      border: 1px dashed rgba(255,255,255,0.08);
+      background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 320px;
+      cursor: default;
+    }
+    .novel-card-empty:hover {
+      transform: none;
+      box-shadow: none;
+      border-color: rgba(255,255,255,0.12);
+    }
+    .coming-soon-text {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      opacity: 0.4;
+    }
+
+    footer {
+      position: relative; z-index: 1;
+      height: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    @keyframes fadeIn    { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeInUp  { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 600px) {
+      nav { padding: 1rem; }
+      .nav-links { gap: 1.2rem; }
+      .nav-links a { font-size: 0.65rem; }
+      .novels-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      section { padding: 3rem 1.2rem; }
+      .novel-card-empty { min-height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+
+  <nav>
+    <a href="#" class="nav-logo">Not<span>rose</span></a>
+    <div class="nav-links">
+      <a href="#novelas">Novelas</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="divider-top"></div>
+    <p class="hero-eyebrow">Biblioteca de Novelas</p>
+    <h1 class="hero-title">Notrose</h1>
+    <a href="#novelas" class="hero-cta">Explorar Novelas</a>
+    <div class="divider-bottom"></div>
+  </div>
+
+  <section id="novelas">
+    <div class="section-header reveal">
+      <div class="section-line"></div>
+      <span class="section-title">✦ Catálogo ✦</span>
+      <div class="section-line-right"></div>
+    </div>
+
+    <div class="novels-grid">
+
+      <a href="#" class="novel-card reveal">
+        <div class="novel-cover">
+          <span class="novel-cover-placeholder">✦</span>
+          <div class="novel-cover-overlay"></div>
+          <span class="novel-status status-ongoing">En curso</span>
+        </div>
+        <div class="novel-info">
+          <div class="novel-title">Título de la Novela</div>
+          <div class="novel-meta">Autor · Género</div>
+          <div class="novel-desc">Aquí va la descripción de la novela. Un breve resumen que enganche al lector.</div>
+          <div class="novel-chapters">12 Capítulos</div>
+        </div>
+      </a>
+
+      <div class="novel-card novel-card-empty reveal">
+        <span class="coming-soon-text">Próximamente</span>
+      </div>
+      <div class="novel-card novel-card-empty reveal">
+        <span class="coming-soon-text">Próximamente</span>
+      </div>
+      <div class="novel-card novel-card-empty reveal">
+        <span class="coming-soon-text">Próximamente</span>
+      </div>
+
+    </div>
+  </section>
+
+  <footer></footer>
+
+  <script>
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 160; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 2 + 0.5;
+      s.style.cssText = `
+        width:${size}px; height:${size}px;
+        top:${Math.random()*100}%;
+        left:${Math.random()*100}%;
+        --d:${(Math.random()*4+2).toFixed(1)}s;
+        --delay:-${(Math.random()*6).toFixed(1)}s;
+        --min-op:${(Math.random()*0.15).toFixed(2)};
+        --max-op:${(Math.random()*0.5+0.2).toFixed(2)};
+      `;
+      starsEl.appendChild(s);
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 0.07}s`;
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
